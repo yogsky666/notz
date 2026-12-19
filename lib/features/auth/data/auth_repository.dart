@@ -8,7 +8,7 @@ class AuthRepository {
   final SupabaseClient _client;
 
   Future<void> signIn({required String email, required String password}) async {
-    await _client.auth.signInWithEmail(email: email, password: password);
+    await _client.auth.signInWithPassword(email: email, password: password);
   }
 
   Future<void> signUp({required String email, required String password}) async {

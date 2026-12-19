@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/l10n/app_strings.dart';
+import '../../../core/supabase/supabase_providers.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/progress_ring.dart';
+import '../../profile/presentation/profile_page.dart';
 
-class TodayPage extends StatelessWidget {
+class TodayPage extends ConsumerWidget {
   const TodayPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final dateLabel = DateFormat('EEE, d MMM, y', 'id').format(DateTime.now());
+    final userId = ref.watch(currentUserIdProvider);
     return SafeArea(
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
@@ -25,9 +28,23 @@ class TodayPage extends StatelessWidget {
               ),
               const ProgressRing(value: 0),
               IconButton(
-                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text(AppStrings.profileSoon)),
-                ),
+                onPressed: () {
+                  if (userId == null) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Sesi belum siap. Coba beberapa detik lagi.',
+                        ),
+                      ),
+                    );
+                    return;
+                  }
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => ProfilePage(userId: userId),
+                    ),
+                  );
+                },
                 icon: const Icon(Icons.person_outline),
                 tooltip: 'Profil',
               ),
