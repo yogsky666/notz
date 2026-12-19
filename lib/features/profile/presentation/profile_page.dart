@@ -324,7 +324,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
       body: profileAsync.when(
         loading: () => const AppLoading(message: AppStrings.loadingProfile),
         error: (e, _) => AppError(
-          message: 'Profil gagal dimuat. Periksa koneksi lalu coba lagi.',
+          message: 'Profil gagal dimuat. Detail teknis: $e',
           onRetry: () => ref.invalidate(profileProvider(widget.userId)),
         ),
         data: (profile) => _buildBody(context, profile),
