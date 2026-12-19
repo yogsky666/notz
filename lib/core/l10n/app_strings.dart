@@ -71,4 +71,23 @@ class AppStrings {
   static const String doneLoadFailed =
       'Riwayat gagal dimuat. Periksa koneksi lalu coba lagi.';
   static const String doneSubtitle = 'Riwayat tugas selesai dan terlewat';
+
+  static const String reportTitle = 'Report catatan';
+  static const String filterActiveLabel = 'Filter aktif';
+  static const String changeFilter = 'Ubah filter';
+  static const String reportExport = 'Export CSV';
+  static const String reportExportHint =
+      'File .csv akan dibuka lewat menu bagikan perangkat Anda.';
+  static const String reportExported = 'File CSV siap dibagikan.';
+  static const String reportExportFailed =
+      'Gagal membuat file CSV. Periksa ruang penyimpanan lalu coba lagi.';
+  static const String reportLoadFailed =
+      'Data report gagal dimuat. Periksa koneksi lalu coba lagi.';
+  static const String loadingReport = 'Memuat data report...';
+  static const String reportEmpty = 'Tidak ada catatan untuk filter ini';
+  static const String reportEmptyDesc =
+      'Ubah rentang tanggal atau status untuk mengisi report.';
+  static const String reportCountLabel = 'catatan cocok dengan filter ini';
+  static const String reportPreviewLimit =
+      'Pratinjau menampilkan 50 baris pertama.';
 }

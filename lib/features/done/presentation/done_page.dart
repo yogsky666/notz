@@ -12,6 +12,7 @@ import '../../notes/data/note_repository.dart';
 import '../../notes/presentation/filter_sheet.dart';
 import '../../notes/presentation/note_actions.dart';
 import '../../notes/presentation/note_card.dart';
+import '../../report/presentation/report_page.dart';
 
 class DonePage extends ConsumerStatefulWidget {
   const DonePage({super.key});
@@ -159,8 +160,8 @@ class _DonePageState extends ConsumerState<DonePage> {
                 tooltip: AppStrings.filterTitle,
               ),
               TextButton.icon(
-                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text(AppStrings.reportSoon)),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => ReportPage(userId: userId)),
                 ),
                 icon: const Icon(Icons.summarize_outlined),
                 label: const Text('Report'),
