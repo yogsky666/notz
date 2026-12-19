@@ -23,6 +23,15 @@ class AppColors {
     CategoryColor('Hijau', Color(0xFFF0FDF4), Color(0xFF15803D)),
     CategoryColor('Pink', Color(0xFFFDF2F8), Color(0xFFBE185D)),
   ];
+
+  static CategoryColor byKey(String key) {
+    for (final color in categoryPalette) {
+      if (color.name.toLowerCase() == key) {
+        return color;
+      }
+    }
+    return categoryPalette.first;
+  }
 }
 
 class CategoryColor {

@@ -1,27 +1,40 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/l10n/app_strings.dart';
+import '../../core/supabase/supabase_providers.dart';
 import '../done/presentation/done_page.dart';
+import '../lists/presentation/list_form_sheet.dart';
 import '../lists/presentation/lists_page.dart';
 import '../today/presentation/today_page.dart';
 import '../upcoming/presentation/upcoming_page.dart';
 
-class AppShell extends StatefulWidget {
+class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key});
 
   @override
-  State<AppShell> createState() => _AppShellState();
+  ConsumerState<AppShell> createState() => _AppShellState();
 }
 
-class _AppShellState extends State<AppShell> {
+class _AppShellState extends ConsumerState<AppShell> {
   int _index = 0;
 
   void _onFab() {
-    final message = _index == 2
-        ? AppStrings.listFormSoon
-        : AppStrings.noteFormSoon;
+    final userId = ref.read(currentUserIdProvider);
+    if (userId == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Sesi belum siap. Coba beberapa detik lagi.'),
+        ),
+      );
+      return;
+    }
+    if (_index == 2) {
+      showListFormSheet(context, userId: userId);
+      return;
+    }
     ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+        .showSnackBar(const SnackBar(content: Text(AppStrings.noteFormSoon)));
   }
 
   @override
