@@ -36,6 +36,47 @@ class NoteRepository {
     return rows.map(Note.fromMap).toList();
   }
 
+  Future<List<Note>> fetchInRange(
+    String userId,
+    DateTime from,
+    DateTime to,
+  ) async {
+    final rows = await _client
+        .from('notes')
+        .select(_columns)
+        .eq('user_id', userId)
+        .gte('due_date', dateKey(from))
+        .lte('due_date', dateKey(to))
+        .order('due_date')
+        .order('due_time', nullsFirst: true);
+    return rows.map(Note.fromMap).toList();
+  }
+
+  Future<List<Note>> fetchDonePage(
+    String userId, {
+    DateTime? from,
+    DateTime? to,
+    required int page,
+    int pageSize = 50,
+  }) async {
+    final todayKey = dateKey(dateOnly(DateTime.now()));
+    var query = _client
+        .from('notes')
+        .select(_columns)
+        .eq('user_id', userId)
+        .or('due_date.lt.$todayKey,completed_at.not.is.null');
+    if (from != null) {
+      query = query.gte('due_date', dateKey(from));
+    }
+    if (to != null) {
+      query = query.lte('due_date', dateKey(to));
+    }
+    final rows = await query
+        .order('due_date', ascending: false)
+        .range(page * pageSize, page * pageSize + pageSize - 1);
+    return rows.map(Note.fromMap).toList();
+  }
+
   Future<void> create({
     required String userId,
     required String title,

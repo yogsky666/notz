@@ -52,4 +52,23 @@ class AppStrings {
       'Gagal menghapus catatan. Periksa koneksi lalu coba lagi.';
   static const String noteToggleFailed =
       'Gagal memperbarui status. Periksa koneksi lalu coba lagi.';
+
+  static const String filterTitle = 'Filter tanggal dan status';
+  static const String fromLabel = 'Dari';
+  static const String toLabel = 'Sampai';
+  static const String allRange = 'Semua tanggal';
+  static const String clearRange = 'Hapus rentang';
+  static const String applyFilter = 'Terapkan';
+  static const String resetFilter = 'Reset';
+  static const String statusAll = 'Semua';
+  static const String statusDone = 'Selesai';
+  static const String statusNot = 'Tidak Selesai';
+  static const String loadingUpcoming = 'Memuat jadwal...';
+  static const String loadingDone = 'Memuat riwayat...';
+  static const String loadMore = 'Muat lebih banyak';
+  static const String upcomingLoadFailed =
+      'Jadwal gagal dimuat. Periksa koneksi lalu coba lagi.';
+  static const String doneLoadFailed =
+      'Riwayat gagal dimuat. Periksa koneksi lalu coba lagi.';
+  static const String doneSubtitle = 'Riwayat tugas selesai dan terlewat';
 }
