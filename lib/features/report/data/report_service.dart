@@ -1,9 +1,4 @@
 import 'dart:io';
-import 'dart:convert';
-
-import 'package:flutter/foundation.dart';
-
-import 'csv_download.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
@@ -36,7 +31,7 @@ class ReportService {
     return rows.map(Note.fromMap).where(filter.matches).toList();
   }
 
-  String buildCsv(List<Note> notes) {
+  static String buildCsv(List<Note> notes) {
     final buffer = StringBuffer('\uFEFF');
     buffer.writeln(
       [
@@ -64,14 +59,14 @@ class ReportService {
     return buffer.toString();
   }
 
-  String _formatTimestamp(DateTime value) {
+  static String _formatTimestamp(DateTime value) {
     final local = value.toLocal();
     final time =
         '${local.hour.toString().padLeft(2, '0')}:${local.minute.toString().padLeft(2, '0')}';
     return '${dateKey(local)} $time';
   }
 
-  String _escape(String value) {
+  static String _escape(String value) {
     final needsQuote =
         value.contains(',') ||
         value.contains('"') ||
@@ -83,7 +78,7 @@ class ReportService {
     return '"${value.replaceAll('"', '""')}"';
   }
 
-  String fileName(FilterSpec filter) {
+  static String fileName(FilterSpec filter) {
     final from = filter.from == null ? 'semua' : dateKey(filter.from!);
     final to = filter.to == null ? 'semua' : dateKey(filter.to!);
     final status = switch (filter.status) {
@@ -105,10 +100,6 @@ class ReportService {
   Future<void> exportAndDeliver(List<Note> notes, FilterSpec filter) async {
     final csv = buildCsv(notes);
     final name = fileName(filter);
-    if (kIsWeb) {
-      downloadCsvBytes(name, utf8.encode(csv));
-      return;
-    }
     final dir = await getTemporaryDirectory();
     final file = File('${dir.path}/$name');
     await file.writeAsString(csv, flush: true);
