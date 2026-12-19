@@ -90,4 +90,8 @@ class AppStrings {
   static const String reportCountLabel = 'catatan cocok dengan filter ini';
   static const String reportPreviewLimit =
       'Pratinjau menampilkan 50 baris pertama.';
+
+  static const String reminderExactPermission =
+      'Pengingat pada waktu tepat membutuhkan izin alarm presisi.';
+  static const String allowLabel = 'Izinkan';
 }

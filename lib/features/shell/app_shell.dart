@@ -9,6 +9,7 @@ import '../notes/presentation/note_form_sheet.dart';
 import '../lists/presentation/lists_page.dart';
 import '../today/presentation/today_page.dart';
 import '../upcoming/presentation/upcoming_page.dart';
+import '../../core/notifications/notification_service.dart';
 
 class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key});
@@ -19,6 +20,43 @@ class AppShell extends ConsumerStatefulWidget {
 
 class _AppShellState extends ConsumerState<AppShell> {
   int _index = 0;
+
+  bool _remindersPrompted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _prepareReminders());
+  }
+
+  Future<void> _prepareReminders() async {
+    final userId = ref.read(currentUserIdProvider);
+    if (userId == null) {
+      return;
+    }
+    final service = ref.read(notificationServiceProvider);
+    await service.syncForUser(userId);
+    if (!mounted || _remindersPrompted) {
+      return;
+    }
+    final exact = await service.canScheduleExact();
+    if (exact || !mounted) {
+      return;
+    }
+    _remindersPrompted = true;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text(AppStrings.reminderExactPermission),
+        action: SnackBarAction(
+          label: AppStrings.allowLabel,
+          onPressed: () async {
+            await service.requestExact();
+            await service.syncForUser(userId);
+          },
+        ),
+      ),
+    );
+  }
 
   void _onFab() {
     final userId = ref.read(currentUserIdProvider);

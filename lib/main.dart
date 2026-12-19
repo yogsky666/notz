@@ -8,6 +8,7 @@ import 'core/config/app_config.dart';
 import 'core/l10n/app_strings.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/state_views.dart';
+import 'core/notifications/notification_service.dart';
 import 'features/auth/presentation/auth_gate.dart';
 
 Future<void> main() async {
@@ -21,6 +22,7 @@ Future<void> main() async {
     url: AppConfig.supabaseUrl,
     publishableKey: AppConfig.supabasePublishableKey,
   );
+  await NotificationService.init();
   runApp(const ProviderScope(child: NotzApp()));
 }
 

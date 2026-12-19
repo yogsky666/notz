@@ -6,6 +6,7 @@ import '../../lists/data/list_repository.dart';
 import '../data/note_model.dart';
 import '../data/note_repository.dart';
 import 'note_form_sheet.dart';
+import '../../../core/notifications/notification_service.dart';
 
 Future<void> toggleNote(
   BuildContext context,
@@ -19,6 +20,7 @@ Future<void> toggleNote(
     await ref.read(noteRepositoryProvider).setCompleted(note.id, value);
     ref.invalidate(todayProvider(userId));
     ref.invalidate(listsProvider(userId));
+    await ref.read(notificationServiceProvider).syncForUser(userId);
     onChanged?.call();
   } catch (_) {
     if (context.mounted) {
