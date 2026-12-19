@@ -1,0 +1,69 @@
+import 'package:flutter/material.dart';
+
+import '../../core/l10n/app_strings.dart';
+import '../done/presentation/done_page.dart';
+import '../lists/presentation/lists_page.dart';
+import '../today/presentation/today_page.dart';
+import '../upcoming/presentation/upcoming_page.dart';
+
+class AppShell extends StatefulWidget {
+  const AppShell({super.key});
+
+  @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  int _index = 0;
+
+  void _onFab() {
+    final message = _index == 2
+        ? AppStrings.listFormSoon
+        : AppStrings.noteFormSoon;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: IndexedStack(
+        index: _index,
+        children: const [TodayPage(), UpcomingPage(), ListsPage(), DonePage()],
+      ),
+      floatingActionButton: _index == 3
+          ? null
+          : FloatingActionButton(
+              onPressed: _onFab,
+              tooltip: _index == 2 ? 'Buat kategori' : 'Buat catatan',
+              child: const Icon(Icons.add),
+            ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _index,
+        onDestinationSelected: (value) => setState(() => _index = value),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.today_outlined),
+            selectedIcon: Icon(Icons.today),
+            label: AppStrings.navToday,
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.calendar_month_outlined),
+            selectedIcon: Icon(Icons.calendar_month),
+            label: AppStrings.navUpcoming,
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.view_list_outlined),
+            selectedIcon: Icon(Icons.view_list),
+            label: AppStrings.navLists,
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.check_circle_outlined),
+            selectedIcon: Icon(Icons.check_circle),
+            label: AppStrings.navDone,
+          ),
+        ],
+      ),
+    );
+  }
+}
