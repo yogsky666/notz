@@ -9,7 +9,6 @@ class AppStrings {
   static const String navLists = 'Lists';
   static const String navDone = 'Done';
 
-  static const String noteFormSoon = 'Form catatan hadir di Fase 4.';
   static const String filterSoon = 'Filter rentang tanggal hadir di Fase 5.';
   static const String reportSoon = 'Report CSV hadir di Fase 6.';
 
@@ -29,4 +28,28 @@ class AppStrings {
       'Gagal menyimpan kategori. Periksa koneksi lalu coba lagi.';
   static const String listDeleteFailed =
       'Gagal menghapus kategori. Periksa koneksi lalu coba lagi.';
+
+  static const String loadingToday = 'Memuat tugas hari ini...';
+  static const String formNoteCreate = 'Buat catatan';
+  static const String formNoteEdit = 'Ubah catatan';
+  static const String fieldTitle = 'Judul';
+  static const String hintTitle = 'Misalnya Tinjau mockup Q3';
+  static const String fieldDetail = 'Catatan detail';
+  static const String hintDetail =
+      'Tambahkan lokasi, bahan, atau langkah yang diperlukan';
+  static const String allDay = 'Sepanjang hari';
+  static const String removeTime = 'Hapus waktu';
+  static const String noCategory = 'Tanpa kategori';
+  static const String saveNote = 'Simpan catatan';
+  static const String deleteNote = 'Hapus catatan';
+  static const String deleteNoteConfirmTitle = 'Hapus catatan?';
+  static const String noteCreated = 'Catatan tersimpan.';
+  static const String noteUpdated = 'Perubahan catatan tersimpan.';
+  static const String noteDeleted = 'Catatan dihapus.';
+  static const String noteSaveFailed =
+      'Gagal menyimpan catatan. Periksa koneksi lalu coba lagi.';
+  static const String noteDeleteFailed =
+      'Gagal menghapus catatan. Periksa koneksi lalu coba lagi.';
+  static const String noteToggleFailed =
+      'Gagal memperbarui status. Periksa koneksi lalu coba lagi.';
 }

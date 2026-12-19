@@ -5,6 +5,7 @@ import '../../core/l10n/app_strings.dart';
 import '../../core/supabase/supabase_providers.dart';
 import '../done/presentation/done_page.dart';
 import '../lists/presentation/list_form_sheet.dart';
+import '../notes/presentation/note_form_sheet.dart';
 import '../lists/presentation/lists_page.dart';
 import '../today/presentation/today_page.dart';
 import '../upcoming/presentation/upcoming_page.dart';
@@ -33,8 +34,7 @@ class _AppShellState extends ConsumerState<AppShell> {
       showListFormSheet(context, userId: userId);
       return;
     }
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text(AppStrings.noteFormSoon)));
+    showNoteFormSheet(context, userId: userId);
   }
 
   @override
