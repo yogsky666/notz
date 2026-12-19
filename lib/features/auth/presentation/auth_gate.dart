@@ -5,7 +5,7 @@ import '../../../core/l10n/app_strings.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../shell/app_shell.dart';
-import 'login_page.dart';
+import 'auth_entry_page.dart';
 
 class AuthGate extends ConsumerWidget {
   const AuthGate({super.key});
@@ -25,7 +25,7 @@ class AuthGate extends ConsumerWidget {
         final session =
             state.session ??
             ref.read(supabaseClientProvider).auth.currentSession;
-        return session == null ? const LoginPage() : const AppShell();
+        return session == null ? const AuthEntryPage() : const AppShell();
       },
     );
   }

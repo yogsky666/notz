@@ -9,6 +9,16 @@ class AppStrings {
   static const String navLists = 'Lists';
   static const String navDone = 'Done';
 
+  static const String gateHeadline = 'Satu tempat untuk semua tugas Anda';
+  static const String gateSub =
+      'Tugas harian, pengingat, dan riwayat selesai dalam satu aplikasi.';
+  static const String gateNote = 'Data catatan tersimpan privat di akun Anda.';
+  static const String loginLabel = 'Masuk';
+  static const String registerLabel = 'Buat akun';
+  static const String loginSub = 'Gunakan email dan password akun Anda.';
+  static const String registerSub =
+      'Isi email dan password untuk mulai mencatat.';
+
   static const String filterSoon = 'Filter rentang tanggal hadir di Fase 5.';
   static const String reportSoon = 'Report CSV hadir di Fase 6.';
 

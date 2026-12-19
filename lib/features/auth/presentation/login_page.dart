@@ -8,7 +8,8 @@ import '../data/auth_repository.dart';
 enum AuthMode { login, register, forgot }
 
 class LoginPage extends ConsumerStatefulWidget {
-  const LoginPage({super.key});
+  const LoginPage({super.key, required this.mode});
+  final AuthMode mode;
 
   @override
   ConsumerState<LoginPage> createState() => _LoginPageState();
@@ -18,7 +19,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  AuthMode _mode = AuthMode.login;
+  late AuthMode _mode = widget.mode;
   bool _submitting = false;
   String? _error;
   String? _info;
@@ -70,7 +71,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   }
 
   Future<void> _submit() async {
-    if (!(_formKey.currentState?.validate() ?? false)) return;
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      return;
+    }
     setState(() {
       _submitting = true;
       _error = null;
@@ -84,11 +87,17 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             email: _emailController.text.trim(),
             password: _passwordController.text,
           );
+          if (mounted) {
+            Navigator.of(context).pop();
+          }
         case AuthMode.register:
           await repo.signUp(
             email: _emailController.text.trim(),
             password: _passwordController.text,
           );
+          if (mounted) {
+            Navigator.of(context).pop();
+          }
         case AuthMode.forgot:
           await repo.resetPassword(_emailController.text.trim());
           setState(
@@ -102,27 +111,27 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         () => _error = 'Koneksi gagal. Periksa jaringan Anda lalu coba lagi.',
       );
     } finally {
-      if (mounted) setState(() => _submitting = false);
+      if (mounted) {
+        setState(() => _submitting = false);
+      }
     }
   }
 
-  void _switchMode(AuthMode mode) {
-    setState(() {
-      _mode = mode;
-      _error = null;
-      _info = null;
-    });
-  }
+  String get _title => switch (_mode) {
+    AuthMode.login => AppStrings.loginLabel,
+    AuthMode.register => AppStrings.registerLabel,
+    AuthMode.forgot => 'Lupa password',
+  };
 
   String get _subtitle => switch (_mode) {
-    AuthMode.login => 'Masuk untuk melanjutkan ke catatan Anda.',
-    AuthMode.register => 'Buat akun untuk mulai mencatat.',
+    AuthMode.login => AppStrings.loginSub,
+    AuthMode.register => AppStrings.registerSub,
     AuthMode.forgot => 'Kami kirim tautan reset ke email Anda.',
   };
 
   String get _submitLabel => switch (_mode) {
-    AuthMode.login => 'Masuk',
-    AuthMode.register => 'Buat akun',
+    AuthMode.login => AppStrings.loginLabel,
+    AuthMode.register => AppStrings.registerLabel,
     AuthMode.forgot => 'Kirim tautan reset',
   };
 
@@ -130,15 +139,20 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
+      appBar: AppBar(
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        backgroundColor: Colors.transparent,
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(AppStrings.appName, style: theme.textTheme.headlineMedium),
+                Text(_title, style: theme.textTheme.headlineMedium),
                 const SizedBox(height: 4),
                 Text(_subtitle, style: theme.textTheme.bodySmall),
                 const SizedBox(height: 24),
@@ -206,33 +220,18 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       : Text(_submitLabel),
                 ),
                 const SizedBox(height: 8),
-                if (_mode != AuthMode.forgot)
+                if (_mode == AuthMode.login)
                   TextButton(
                     onPressed: _submitting
                         ? null
-                        : () => _switchMode(
-                            _mode == AuthMode.login
-                                ? AuthMode.register
-                                : AuthMode.login,
-                          ),
-                    child: Text(
-                      _mode == AuthMode.login
-                          ? 'Belum punya akun? Buat akun'
-                          : 'Sudah punya akun? Masuk',
-                    ),
-                  ),
-                if (_mode != AuthMode.forgot)
-                  TextButton(
-                    onPressed: _submitting
-                        ? null
-                        : () => _switchMode(AuthMode.forgot),
+                        : () => setState(() => _mode = AuthMode.forgot),
                     child: const Text('Lupa password?'),
                   ),
                 if (_mode == AuthMode.forgot)
                   TextButton(
                     onPressed: _submitting
                         ? null
-                        : () => _switchMode(AuthMode.login),
+                        : () => setState(() => _mode = AuthMode.login),
                     child: const Text('Kembali ke masuk'),
                   ),
               ],
