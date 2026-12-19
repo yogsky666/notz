@@ -73,9 +73,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
     }
     setState(() => _exporting = true);
     try {
-      final service = ref.read(reportServiceProvider);
-      final file = await service.exportFile(rows, _filter);
-      await service.share(file);
+      await ref.read(reportServiceProvider).exportAndDeliver(rows, _filter);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text(AppStrings.reportExported)),

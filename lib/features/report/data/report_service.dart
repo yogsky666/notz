@@ -1,4 +1,9 @@
 import 'dart:io';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+
+import 'csv_download.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
@@ -97,7 +102,16 @@ class ReportService {
     return file;
   }
 
-  Future<void> share(File file) async {
+  Future<void> exportAndDeliver(List<Note> notes, FilterSpec filter) async {
+    final csv = buildCsv(notes);
+    final name = fileName(filter);
+    if (kIsWeb) {
+      downloadCsvBytes(name, utf8.encode(csv));
+      return;
+    }
+    final dir = await getTemporaryDirectory();
+    final file = File('${dir.path}/$name');
+    await file.writeAsString(csv, flush: true);
     await SharePlus.instance.share(
       ShareParams(
         files: [XFile(file.path)],

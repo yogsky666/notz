@@ -87,7 +87,7 @@ class AppStrings {
   static const String changeFilter = 'Ubah filter';
   static const String reportExport = 'Export CSV';
   static const String reportExportHint =
-      'File .csv akan dibuka lewat menu bagikan perangkat Anda.';
+      'Di ponsel, menu bagikan membuka pilihan tujuan seperti Files atau Drive. Di web, file diunduh oleh browser.';
   static const String reportExported = 'File CSV siap dibagikan.';
   static const String reportExportFailed =
       'Gagal membuat file CSV. Periksa ruang penyimpanan lalu coba lagi.';
