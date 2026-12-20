@@ -305,7 +305,51 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
               ],
             ),
           ],
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () {
+              showDialog<void>(
+                context: context,
+                builder: (ctx) => AlertDialog(
+                  title: const Text('Hapus akun'),
+                  content: const Text(
+                    'Untuk menghapus akun dan seluruh data Anda, silakan kirim email ke [yogaarbi0402@gmail.com] dengan subjek "Hapus Akun Notz". Kami akan memproses permintaan dalam 30 hari.',
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(ctx),
+                      child: const Text('Tutup'),
+                    ),
+                  ],
+                ),
+              );
+            },
+            icon: const Icon(Icons.delete_outline, size: 18),
+            label: const Text('Hapus akun'),
+          ),
           const SizedBox(height: 24),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () {
+              showDialog<void>(
+                context: context,
+                builder: (ctx) => AlertDialog(
+                  title: const Text('Hapus akun'),
+                  content: const Text(
+                    'Untuk menghapus akun dan seluruh data Anda, silakan kirim email ke [EMAIL_ANDA] dengan subjek "Hapus Akun Notz". Kami akan memproses permintaan dalam 30 hari.',
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(ctx),
+                      child: const Text('Tutup'),
+                    ),
+                  ],
+                ),
+              );
+            },
+            icon: const Icon(Icons.delete_outline, size: 18),
+            label: const Text('Hapus akun'),
+          ),
           OutlinedButton.icon(
             onPressed: _logout,
             icon: const Icon(Icons.logout, size: 18),
