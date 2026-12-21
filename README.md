@@ -101,7 +101,7 @@ Notz adalah aplikasi manajemen tugas pribadi yang dirancang untuk pengguna yang 
 ### Clone Repository
 
 ```bash
-git clone https://github.com/yogsky666/notz
+git clone https://github.com/yogsky666/notz.git
 cd notz
 ```
 
