@@ -54,5 +54,17 @@ android/app/notz-release-key.jks
 tools/run-dev.cmd
 
 
-# Konfigurasi Supabase
+# Konfigurasi Sensitif
 lib/core/supabase/supabase_config.dart
+android/key.properties
+android/app/*.jks
+android/app/*.pem
+
+# File Lokal & Build
+android/local.properties
+build/
+.dart_tool/
+.packages
+*.iml
+.idea/
+.vscode/
