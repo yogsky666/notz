@@ -10,4 +10,4 @@ Data disimpan di server Supabase dan hanya dapat diakses oleh pengguna yang memi
 
 Foto avatar disimpan di bucket storage privat dan hanya dapat diakses oleh pemilik akun.
 
-Untuk menghapus akun dan seluruh data terkait, pengguna dapat menghubungi pengembang di [yogaarbi0402@gmail.com] dengan subjek "Permintaan Hapus Akun Notz". Permintaan akan diproses dalam 30 hari.
+Untuk menghapus akun dan seluruh data terkait, pengguna dapat menghubungi di [yogaarbi0402@gmail.com] dengan subjek "Permintaan Hapus Akun Notz". Permintaan akan diproses dalam 30 hari.
