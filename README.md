@@ -121,9 +121,3 @@ Proyek ini dilisensikan di bawah [MIT License](LICENSE). Anda bebas menggunakan,
 Kebijakan privasi aplikasi tersedia di [`PRIVACY_POLICY.md`](PRIVACY_POLICY.md).
 
 ---
-
-<div align="center">
-
-**Dibuat dengan Flutter & Supabase** • **v1.0.0** • **Desember 2026**
-
-</div>
