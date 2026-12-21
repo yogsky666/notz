@@ -101,9 +101,14 @@ Notz adalah aplikasi manajemen tugas pribadi yang dirancang untuk pengguna yang 
 ### Clone Repository
 
 ```bash
-git clone https://github.com/USERNAME/notz.git
+git clone https://github.com/yogsky666/notz.git
 cd notz
 ```
+
+#### Instal Dependensi
+
+Jalankan di akar proyek untuk mengunduh semua paket yang diperlukan:
+flutter pub get
 
 ### Proses Pengembangan
 
