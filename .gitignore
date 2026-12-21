@@ -52,3 +52,7 @@ android/app/notz-release-key.jks
 
 # Supabase configuration file
 tools/run-dev.cmd
+
+
+# Konfigurasi Supabase
+lib/core/supabase/supabase_config.dart
